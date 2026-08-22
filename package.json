@@ -1,0 +1,57 @@
+{
+  "name": "zk_br",
+  "version": "1.0.0",
+  "description": "App de conciliação bancária feito para extratos bancários da Caixa .html e planilhas .xls de conciliação do sistema Mastermaq",
+  "main": "dist/main/main.js",
+  "scripts": {
+    "build:ts": "tsc",
+    "watch:ts": "tsc -w",
+    "dev:web": "next dev src/renderer -p 3000",
+    "dev:electron": "wait-on http://localhost:3000 && electron .",
+    "dev": "concurrently \"npm run build:ts\" \"npm run dev:web\" \"npm run watch:ts\" \"npm run dev:electron\"",
+    "build:web": "next build src/renderer",
+    "build:electron": "npm run build:ts && electron-builder",
+    "build": "npm run build:web && npm run build:electron"
+  },
+  "build": {
+    "appId": "com.zikridev.conciliacaobancaria",
+    "productName": "ZiKri Bank Rec.",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "src/renderer/out/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "src/renderer/public/logo.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true
+    }
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@types/node": "^26.2.0",
+    "@types/react": "^19.2.18",
+    "concurrently": "^10.0.5",
+    "electron": "^43.4.1",
+    "electron-builder": "^26.15.3",
+    "ts-node": "^10.9.2",
+    "typescript": "^7.0.2",
+    "wait-on": "^9.1.0"
+  },
+  "dependencies": {
+    "cheerio": "^1.2.0",
+    "next": "^16.3.2",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8",
+    "xlsx": "^0.18.5"
+  }
+}

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
+  <defs>
+    <!-- Sombra idêntica ao .controlPanel: 0 10px 25px -5px rgba(0,0,0,0.05) -->
+    <filter id="card-shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12.5" flood-color="#000000" flood-opacity="0.05"/>
+    </filter>
+  </defs>
+
+  <!-- Fundo: Cartão Branco Flutuante com bordas arredondadas (proporcional aos 16px) -->
+  <rect x="40" y="40" width="432" height="432" rx="90" fill="#ffffff" filter="url(#card-shadow)"/>
+
+  <!-- Grupo do Monograma ZK -->
+  <g stroke-linecap="round" stroke-linejoin="round" fill="none">
+    
+    <!-- Letra Z: Cor texto primária (#0f172a) -->
+    <path d="M140 190 L240 190 L140 330 L240 330" stroke="#0f172a" stroke-width="44"/>
+
+    <!-- Letra K - Haste vertical: Cor texto primária (#0f172a) -->
+    <path d="M300 180 L300 340" stroke="#0f172a" stroke-width="44"/>
+
+    <!-- Letra K - Braço superior: Cor texto primária (#0f172a) -->
+    <path d="M300 270 L370 190" stroke="#0f172a" stroke-width="44"/>
+
+    <!-- Letra K - Braço inferior (O Check de Sucesso): Verde da successBox (#047857) -->
+    <path d="M300 260 L345 330 L425 200" stroke="#047857" stroke-width="44"/>
+    
+  </g>
+</svg>
